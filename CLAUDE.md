@@ -51,12 +51,16 @@ DATA → BUSINESS MEANING → GOVERNED METRICS → INSIGHTS → DECISION SUPPORT
 
 ## Pull requests
 
-**Owner's pull request standard (2026-12-19, every project).** Follow the `captain-release` skill, kept in
-`captain/` of `getsureshv/common-modules`. GitHub Copilot's review of the final commit is mandatory; every
-finding is read from GitHub and gets an outcome with evidence in the PR's review record; open Critical or High
-findings block a merge; tests run on the production database's version. Recommend a merge only when its
-`pr-gate.mjs` says READY. Merging and deploying need the owner's explicit approval. If Copilot cannot review,
-report that as the blocker. Without the skill at hand, follow the same steps by hand and say so.
+**Owner's development standard (revised 2026-12-19, every project).** Follow the `captain-release` skill, kept in
+`captain/` of `getsureshv/common-modules`. Class the risk before implementing. Every PR needs an independent
+reviewer who wrote none of it, tests on the production database's version, and an actual Codex review of the final commit; a
+Claude agent never counts as Codex. GitHub Copilot reviews high-risk changes only (sign-in and permissions, customer
+data, database structure, money, outside services and credentials, background jobs, AI access to confidential
+information, infrastructure and security), once they are final and within the included allowance. No paid AI use. Every
+finding of every reviewer gets an outcome with evidence in the PR's review record; open Critical or High findings block
+a merge. Recommend a merge only when its `pr-gate.mjs` says READY. When a required review cannot be had, report that as
+the blocker and let the owner decide. Merging and deploying need the owner's explicit approval. Without the skill at
+hand, follow the same steps by hand and say so.
 
 ## How to work
 
