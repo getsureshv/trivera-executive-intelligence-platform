@@ -14,7 +14,7 @@ from eip_worker.broker import (
     start_interactive_consumer,
     stop_interactive_consumer,
 )
-from eip_worker.connection_tests import ConnectionTestEnvelope
+from eip_worker.connection_tests import ConnectionTestEnvelope, timeout_seconds
 
 
 def _payload() -> dict[str, object]:
@@ -45,6 +45,17 @@ def test_envelope_rejects_missing_or_invalid_identifiers(field: str) -> None:
     payload[field] = ""
     with pytest.raises(ValueError, match="Malformed"):
         ConnectionTestEnvelope.parse(payload)
+
+
+@pytest.mark.parametrize(("stored", "seconds"), [(3, 3.0), (3.5, 3.5), ("3.0", 3.0), (True, 1.0)])
+def test_timeout_reads_every_value_the_api_accepts(stored: object, seconds: float) -> None:
+    assert timeout_seconds(stored) == seconds
+
+
+@pytest.mark.parametrize("stored", [None, "", [3]])
+def test_timeout_refuses_what_is_not_a_number(stored: object) -> None:
+    with pytest.raises(ValueError):
+        timeout_seconds(stored)
 
 
 def test_real_redis_consumer_executes_registered_interactive_actor(
