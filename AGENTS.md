@@ -39,6 +39,15 @@ chatbot, warehouse, or generic BI tool.
 10. Keep **facts, correlations, and hypotheses** separated in any generated output.
     Evidence first, narrative second.
 
+## Pull requests
+
+**Owner's pull request standard (2026-12-19, every project).** Follow the `captain-release` skill, kept in
+`captain/` of `getsureshv/common-modules`. GitHub Copilot's review of the final commit is mandatory; every
+finding is read from GitHub and gets an outcome with evidence in the PR's review record; open Critical or High
+findings block a merge; tests run on the production database's version. Recommend a merge only when its
+`pr-gate.mjs` says READY. Merging and deploying need the owner's explicit approval. If Copilot cannot review,
+report that as the blocker. Without the skill at hand, follow the same steps by hand and say so.
+
 ## Working method
 
 - Loop: **EXPLORE → PLAN → IMPLEMENT → VERIFY**. Explore the code and docs, write a
