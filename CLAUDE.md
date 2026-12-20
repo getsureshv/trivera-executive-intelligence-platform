@@ -53,7 +53,7 @@ DATA → BUSINESS MEANING → GOVERNED METRICS → INSIGHTS → DECISION SUPPORT
 
 **Owner's development standard (revised 2026-12-19, every project).** Follow the `captain-release` skill, kept in
 `captain/` of `getsureshv/common-modules`. Class the risk before implementing. Every PR needs an independent
-reviewer who wrote none of it, tests on the production database's version, and an actual Codex review of the final commit; a
+Claude reviewer who wrote none of it, tests on the production database's version, and an actual Codex review of the final commit; a
 Claude agent never counts as Codex. GitHub Copilot reviews high-risk changes only (sign-in and permissions, customer
 data, database structure, money, outside services and credentials, background jobs, AI access to confidential
 information, infrastructure and security), once they are final and within the included allowance. No paid AI use. Every

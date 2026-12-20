@@ -70,6 +70,13 @@ class ConnectionTestEnvelope:
         return envelope
 
 
+def timeout_seconds(value: object) -> float:
+    """The stored timeout as a number. Reads every value the API accepts, ``True`` included."""
+    if isinstance(value, int | float | str):
+        return float(value)
+    raise ValueError("The connection timeout is not a number.")
+
+
 def _context(envelope: ConnectionTestEnvelope) -> TenantContext:
     return TenantContext(
         tenant_id=envelope.tenant_id,
@@ -192,8 +199,8 @@ async def execute_connection_test(
                 username=str(source.configuration["username"]),
                 database=str(source.configuration["database"]),
                 tls_mode=str(source.configuration.get("tls_mode", "disable")),
-                connect_timeout_seconds=float(
-                    str(source.configuration.get("connect_timeout_seconds", 3.0))
+                connect_timeout_seconds=timeout_seconds(
+                    source.configuration.get("connect_timeout_seconds", 3.0)
                 ),
             ),
             secrets,
