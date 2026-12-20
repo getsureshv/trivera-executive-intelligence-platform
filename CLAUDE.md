@@ -49,6 +49,15 @@ DATA → BUSINESS MEANING → GOVERNED METRICS → INSIGHTS → DECISION SUPPORT
     facts; the LLM narrates afterward. Facts, correlations, and hypotheses stay
     clearly separated.
 
+## Pull requests
+
+**Owner's pull request standard (2026-12-19, every project).** Follow the `captain-release` skill, kept in
+`captain/` of `getsureshv/common-modules`. GitHub Copilot's review of the final commit is mandatory; every
+finding is read from GitHub and gets an outcome with evidence in the PR's review record; open Critical or High
+findings block a merge; tests run on the production database's version. Recommend a merge only when its
+`pr-gate.mjs` says READY. Merging and deploying need the owner's explicit approval. If Copilot cannot review,
+report that as the blocker. Without the skill at hand, follow the same steps by hand and say so.
+
 ## How to work
 
 - Follow **EXPLORE → PLAN → IMPLEMENT → VERIFY** for every change.
