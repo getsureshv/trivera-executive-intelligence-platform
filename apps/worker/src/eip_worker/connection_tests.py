@@ -193,7 +193,7 @@ async def execute_connection_test(
                 database=str(source.configuration["database"]),
                 tls_mode=str(source.configuration.get("tls_mode", "disable")),
                 connect_timeout_seconds=float(
-                    source.configuration.get("connect_timeout_seconds", 3.0)
+                    str(source.configuration.get("connect_timeout_seconds", 3.0))
                 ),
             ),
             secrets,
